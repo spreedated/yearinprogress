@@ -1,4 +1,8 @@
-﻿v1.2.1
+﻿v1.2.2
+----------------
+- Updated to Avalonia 12.1.6
+
+v1.2.1
 ----------------
 - Updated to Avalonia 12.1.4
 
