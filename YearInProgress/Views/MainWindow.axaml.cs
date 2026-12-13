@@ -16,7 +16,7 @@ namespace YearInProgress.Views
         public MainWindow()
         {
             this.InitializeComponent();
-            
+
             _vm = new(this.GridYear)
             {
                 Instance = this
