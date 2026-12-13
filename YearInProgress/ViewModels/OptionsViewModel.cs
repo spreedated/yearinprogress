@@ -50,7 +50,7 @@ namespace YearInProgress.ViewModels
         #endregion
 
         #region Ctor
-        public OptionsViewModel() : base("Options")
+        public OptionsViewModel() : base(nameof(OptionsViewModel))
         {
             if (!Design.IsDesignMode)
             {
