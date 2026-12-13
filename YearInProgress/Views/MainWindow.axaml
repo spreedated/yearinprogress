@@ -52,11 +52,11 @@
     </ContextMenu>
   </Window.ContextMenu>
 
-  <Border x:Name="BorderWindow">
+  <Border Classes="card">
     <StackPanel Margin="0,0,0,4">
       <TextBlock Opacity="0.8" Text="{Binding Text, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,8"/>
       
-      <Grid x:Name="GridYear"/>
+      <Grid x:Name="GridYear" MaxWidth="200"/>
 
       <TextBlock Opacity="0.8" Text="{Binding CurrentDate, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0" IsVisible="{Binding DisplayDate, Mode=OneWay}"/>
       <TextBlock Opacity="0.8" Text="{Binding CurrentTimeString, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,8" IsVisible="{Binding DisplayClock, Mode=OneWay}"/>

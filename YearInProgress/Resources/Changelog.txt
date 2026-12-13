@@ -1,6 +1,6 @@
 ﻿v1.2.3
 ----------------
-- Changed colors
+- Changed style
 - Better seconds synchronization
 - Added more motivational retirement messages (228 total)
 - Compiling against .NET 11.0

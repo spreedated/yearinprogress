@@ -13,7 +13,7 @@
     <vm:ChangelogViewModel/>
   </Design.DataContext>
 
-  <Border x:Name="BorderWindow">
+  <Border Classes="card">
     <StackPanel>
 
       <Grid>
