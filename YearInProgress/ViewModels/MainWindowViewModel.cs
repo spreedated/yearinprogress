@@ -46,7 +46,7 @@ namespace YearInProgress.ViewModels
         public partial bool DisplayClock { get; set; }
         partial void OnDisplayClockChanged(bool value)
         {
-            if (!Design.IsDesignMode)
+            if (!Design.IsDesignMode && !_isFirstRun)
             {
                 Task.Run(async () => await this.SaveSettingsToConfig());
             }
@@ -56,7 +56,7 @@ namespace YearInProgress.ViewModels
         public partial bool DisplayDate { get; set; }
         partial void OnDisplayDateChanged(bool value)
         {
-            if (!Design.IsDesignMode)
+            if (!Design.IsDesignMode && !_isFirstRun)
             {
                 Task.Run(async () => await this.SaveSettingsToConfig());
             }
@@ -66,7 +66,7 @@ namespace YearInProgress.ViewModels
         public partial bool DisplayRetirement { get; set; }
         partial void OnDisplayRetirementChanged(bool value)
         {
-            if (!Design.IsDesignMode)
+            if (!Design.IsDesignMode && !_isFirstRun)
             {
                 Task.Run(async () => await this.SaveSettingsToConfig());
             }
@@ -76,7 +76,7 @@ namespace YearInProgress.ViewModels
         public partial bool CompactView { get; set; }
         partial void OnCompactViewChanged(bool value)
         {
-            if (!Design.IsDesignMode)
+            if (!Design.IsDesignMode && !_isFirstRun)
             {
                 Task.Run(async () => await this.SaveSettingsToConfig());
                 this.ReInitialize();
@@ -90,7 +90,7 @@ namespace YearInProgress.ViewModels
         public partial bool TopMost { get; set; }
         partial void OnTopMostChanged(bool value)
         {
-            if (!Design.IsDesignMode)
+            if (!Design.IsDesignMode && !_isFirstRun)
             {
                 Task.Run(async () => await this.SaveSettingsToConfig());
             }
