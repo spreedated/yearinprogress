@@ -1,7 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:YearInProgress.ViewModels"
-        xmlns:ve="using:YearInProgress.ViewElements"
         x:Class="YearInProgress.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="YearInProgress"
@@ -10,10 +9,6 @@
         Topmost="{Binding TopMost}"
         Opened="Window_Opened">
 
-    <Design.DataContext>
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
-  
   <Window.ContextMenu>
     <ContextMenu>
       <MenuItem Header="Display _clock" Command="{Binding CheckBoxClickCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}" Tag="DisplayClock">

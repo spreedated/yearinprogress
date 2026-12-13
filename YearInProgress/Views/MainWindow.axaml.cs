@@ -17,8 +17,8 @@ namespace YearInProgress.Views
         {
             this.InitializeComponent();
             _vm = new(this.GridYear);
-
             this.DataContext = _vm;
+
             _wm = new(this);
 
             _dragHandler = new(this)
