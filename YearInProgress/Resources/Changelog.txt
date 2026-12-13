@@ -7,6 +7,7 @@
 - Updated to Avalonia 12.2.1
 - Updated neXn private libraries
 - Revised previewer
+- Fixed CenterHorizontallyToOwner
 
 v1.2.2
 ----------------

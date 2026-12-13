@@ -17,7 +17,7 @@ namespace YearInProgress.ViewModels
         {
             this.CalculateMinimumRetirementYear();
             Globals.Configuration.RuntimeConfiguration.Birthday = new(value.Value.Year, value.Value.Month, value.Value.Day, 0, 0, 0, DateTimeKind.Local);
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -25,7 +25,7 @@ namespace YearInProgress.ViewModels
         partial void OnRetirementYearChanged(int value)
         {
             Globals.Configuration.RuntimeConfiguration.RetirementWithYear = value;
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -36,7 +36,7 @@ namespace YearInProgress.ViewModels
         partial void OnRefreshrateOfRandomRetirementStringInMinutesChanged(int value)
         {
             Globals.Configuration.RuntimeConfiguration.RefreshrateOfRandomRetirementString = value * 60;
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -44,7 +44,7 @@ namespace YearInProgress.ViewModels
         partial void OnIsDarkModeActiveChanged(bool value)
         {
             Globals.Configuration.RuntimeConfiguration.DarkTheme = value;
-            Task.Run(async () => await Globals.Configuration.SaveAsync());
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
             HelperFunctions.SetTheme();
         }
         #endregion

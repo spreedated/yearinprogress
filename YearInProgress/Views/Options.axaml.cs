@@ -1,20 +1,38 @@
 using Avalonia.Controls;
+using Avalonia.Threading;
 using neXn.Ui.Avalonia;
+using System;
+using YearInProgress.ViewLogic;
 using YearInProgress.ViewModels;
 
-namespace YearInProgress.Views;
-
-public partial class Options : Window
+namespace YearInProgress.Views
 {
-    public Options()
+    public partial class Options : Window
     {
-        this.InitializeComponent();
-        this.DataContext = new OptionsViewModel();
-        _ = new WindowDragHandler(this)
-        {
-            IsEnabled = true
-        };
+        private readonly OptionsViewModel _vm = null;
+        private readonly WindowDragHandler _wdh = null;
 
-        ((OptionsViewModel)this.DataContext).Instance = this;
+        #region Ctor
+        public Options()
+        {
+            this.InitializeComponent();
+            _vm = new()
+            {
+                Instance = this
+            };
+            this.DataContext = _vm;
+
+            _wdh = new(this)
+            {
+                IsEnabled = true
+            };
+        }
+        #endregion
+
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+            Dispatcher.UIThread.Post(() => this.CenterHorizontallyToOwner(), DispatcherPriority.Background);
+        }
     }
 }
