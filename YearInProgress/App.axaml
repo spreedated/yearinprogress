@@ -8,15 +8,15 @@
       <FluentTheme />
 
       <Style Selector="Button">
-        <Setter Property="Foreground" Value="WhiteSmoke"/>
+        <Setter Property="Foreground" Value="#8B949E"/>
       </Style>
       
       <Style Selector="Label">
-        <Setter Property="Foreground" Value="WhiteSmoke"/>
+        <Setter Property="Foreground" Value="#8B949E"/>
       </Style>
 
       <Style Selector="TextBlock">
-        <Setter Property="Foreground" Value="WhiteSmoke"/>
+        <Setter Property="Foreground" Value="#E6EDF3"/>
       </Style>
 
       <Style Selector="Window">
@@ -36,7 +36,7 @@
       </Style>
 
       <Style Selector="Border#BorderWindow">
-        <Setter Property="Background" Value="#222222"/>
+        <Setter Property="Background" Value="#14181F"/>
         <Setter Property="CornerRadius" Value="16"/>
         <Setter Property="Padding" Value="8"/>
       </Style>
@@ -45,7 +45,7 @@
         <Setter Property="CornerRadius" Value="4"/>
         <Setter Property="Width" Value="16"/>
         <Setter Property="Height" Value="16"/>
-        <Setter Property="Foreground" Value="Green"/>
+        <Setter Property="Foreground" Value="#3FB950"/>
       </Style>
       
       <Style Selector="ProgressBar:horizontal">

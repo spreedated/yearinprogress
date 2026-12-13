@@ -126,6 +126,11 @@ namespace YearInProgress.ViewModels
         public partial Version LatestOnlineVersion { get; set; }
         #endregion
 
+        private static TimeSpan GetTimeUntilNextSecond()
+        {
+            return TimeSpan.FromMilliseconds(1000 - DateTime.Now.Millisecond);
+        }
+
         private void ApplyValuesFromUserConfig()
         {
             _refreshRetirementStringInSecondsLeft = Globals.Configuration.RuntimeConfiguration.RefreshrateOfRandomRetirementString;
@@ -266,11 +271,10 @@ namespace YearInProgress.ViewModels
 
             this.Initialize();
 
-            TimeSpan timeUntilNextSecond = TimeSpan.FromSeconds(1) - TimeSpan.FromMilliseconds(DateTime.Now.Millisecond);
-            _reinitTimer.Interval = timeUntilNextSecond;
+            _reinitTimer.Tick += this.TimerElapsed;
+            _reinitTimer.Interval = GetTimeUntilNextSecond();
             _reinitTimer.Start();
 
-            _reinitTimer.Tick += this.TimerElapsed;
         }
         #endregion
 
@@ -323,11 +327,6 @@ namespace YearInProgress.ViewModels
 
         private void TimerElapsed(object sender, EventArgs e)
         {
-            if (_isFirstRun)
-            {
-                _reinitTimer.Interval = TimeSpan.FromSeconds(1);
-            }
-
             if (this.DisplayClock)
             {
                 this.CurrentTimeString = DateTime.Now.ToString("HH:mm:ss");
@@ -341,10 +340,9 @@ namespace YearInProgress.ViewModels
 
             this.ShowRandomRetirementsString();
 
-            if (_isFirstRun)
-            {
-                _isFirstRun = false;
-            }
+            _isFirstRun = false;
+
+            _reinitTimer.Interval = GetTimeUntilNextSecond();
         }
 
         private void ShowRandomRetirementsString(bool force = false)
