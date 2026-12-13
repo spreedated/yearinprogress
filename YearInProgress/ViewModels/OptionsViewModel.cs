@@ -1,10 +1,10 @@
 ﻿using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using neXn.Ui.Avalonia.ViewModels;
 using System;
 using System.Threading.Tasks;
 using YearInProgress.Logic;
-using neXn.Ui.Avalonia.ViewModels;
 
 namespace YearInProgress.ViewModels
 {

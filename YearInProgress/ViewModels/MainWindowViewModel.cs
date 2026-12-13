@@ -2,7 +2,7 @@
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Extensions.Logging;
+using neXn.Ui.Avalonia.ViewModels;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using YearInProgress.Logic;
 using YearInProgress.ViewElements;
 using YearInProgress.Views;
-using neXn.Ui.Avalonia.ViewModels;
 
 namespace YearInProgress.ViewModels
 {
