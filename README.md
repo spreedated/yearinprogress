@@ -14,7 +14,7 @@ It displays the current year's progress in days and provides a real-time countdo
 The app also features dynamic ***motivational messages*** to keep you going!
 
 ## Features
-- Made with **AvaloniaUI** and **.NET 11**.
+- Made with **AvaloniaUI** and **.NET 11**
 - **Year Progress Tracker** – Displays how much of the current year has passed in days.
 - **Retirement Countdown** – Shows the exact time left until retirement in days, hours, minutes, and seconds.
 - **Dynamic Motivational Messages** – Generates engaging and uplifting messages to keep you motivated.
@@ -26,10 +26,10 @@ The app also features dynamic ***motivational messages*** to keep you going!
 ## Screenshots
 
 ![Year In Progress](Screenshots/1.png)
-![Year In Progress](Screenshots/2.png)
 
 ![Year In Progress](Screenshots/3.png)
-![Year In Progress](Screenshots/4.png)
+
+![Year In Progress](Screenshots/2.png)
 
 ## Contributing
 Contributions are welcome! Feel free to submit issues or pull requests.
