@@ -7,5 +7,5 @@
              x:Class="YearInProgress.ViewElements.ProgressBoxAdvanced"
              x:DataType="local:ProgressBoxAdvanced">
   
-  <ProgressBar Value="{Binding Value}"/>
+  <ProgressBar Value="{Binding Value}" Background="#252D38"/>
 </UserControl>

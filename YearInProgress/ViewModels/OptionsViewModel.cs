@@ -1,7 +1,7 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using neXn.Ui.Avalonia.ViewModels;
 using System;
 using System.Threading.Tasks;
 using YearInProgress.Logic;
@@ -12,12 +12,12 @@ namespace YearInProgress.ViewModels
     {
         #region BindableProperties
         [ObservableProperty]
-        private DateTimeOffset? _birthdayDate;
+        public partial DateTimeOffset? BirthdayDate { get; set; }
         partial void OnBirthdayDateChanged(DateTimeOffset? value)
         {
             this.CalculateMinimumRetirementYear();
             Globals.Configuration.RuntimeConfiguration.Birthday = new(value.Value.Year, value.Value.Month, value.Value.Day, 0, 0, 0, DateTimeKind.Local);
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -25,7 +25,7 @@ namespace YearInProgress.ViewModels
         partial void OnRetirementYearChanged(int value)
         {
             Globals.Configuration.RuntimeConfiguration.RetirementWithYear = value;
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -36,7 +36,7 @@ namespace YearInProgress.ViewModels
         partial void OnRefreshrateOfRandomRetirementStringInMinutesChanged(int value)
         {
             Globals.Configuration.RuntimeConfiguration.RefreshrateOfRandomRetirementString = value * 60;
-            Globals.Configuration.SaveAsync().Wait();
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
         }
 
         [ObservableProperty]
@@ -44,13 +44,13 @@ namespace YearInProgress.ViewModels
         partial void OnIsDarkModeActiveChanged(bool value)
         {
             Globals.Configuration.RuntimeConfiguration.DarkTheme = value;
-            Task.Run(async () => await Globals.Configuration.SaveAsync());
+            Task.Run(async () => await Globals.Configuration.SaveAsync().ConfigureAwait(false));
             HelperFunctions.SetTheme();
         }
         #endregion
 
         #region Ctor
-        public OptionsViewModel() : base("Options")
+        public OptionsViewModel() : base(nameof(OptionsViewModel))
         {
             if (!Design.IsDesignMode)
             {

@@ -1,4 +1,19 @@
-﻿v1.2.1
+﻿v1.2.3
+----------------
+- Changed style
+- Better seconds synchronization
+- Added more motivational retirement messages (228 total)
+- Compiling against .NET 11.0
+- Updated to Avalonia 12.2.1
+- Updated neXn private libraries
+- Revised previewer
+- Fixed CenterHorizontallyToOwner
+
+v1.2.2
+----------------
+- Updated to Avalonia 12.1.6
+
+v1.2.1
 ----------------
 - Updated to Avalonia 12.1.4
 

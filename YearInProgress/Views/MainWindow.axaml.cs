@@ -16,9 +16,13 @@ namespace YearInProgress.Views
         public MainWindow()
         {
             this.InitializeComponent();
-            _vm = new(this.GridYear);
 
+            _vm = new(this.GridYear)
+            {
+                Instance = this
+            };
             this.DataContext = _vm;
+
             _wm = new(this);
 
             _dragHandler = new(this)
@@ -44,8 +48,6 @@ namespace YearInProgress.Views
 
                 _wm.RestoreWindowLocation(Globals.Configuration.RuntimeConfiguration.WindowLocation);
             }
-
-            _vm.Instance = this;
         }
 
         private void Window_Opened(object sender, EventArgs e)

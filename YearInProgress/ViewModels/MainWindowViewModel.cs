@@ -1,7 +1,10 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using neXn.Ui.Avalonia.ViewModels;
 using System;
 using System.Globalization;
 using System.Linq;
@@ -28,7 +31,7 @@ namespace YearInProgress.ViewModels
         public partial string VersionInfo { get; set; } = null;
 
         [ObservableProperty]
-        public partial string Text { get; set; } = "1987 is 100% complete";
+        public partial string Text { get; set; }
 
         [ObservableProperty]
         public partial string CurrentDate { get; set; } = "July, 1 1987";
@@ -43,29 +46,41 @@ namespace YearInProgress.ViewModels
         public partial bool DisplayClock { get; set; }
         partial void OnDisplayClockChanged(bool value)
         {
-            Task.Run(async () => await this.SaveSettingsToConfig());
+            if (!Design.IsDesignMode && !_isFirstRun)
+            {
+                Task.Run(async () => await this.SaveSettingsToConfig());
+            }
         }
 
         [ObservableProperty]
         public partial bool DisplayDate { get; set; }
         partial void OnDisplayDateChanged(bool value)
         {
-            Task.Run(async () => await this.SaveSettingsToConfig());
+            if (!Design.IsDesignMode && !_isFirstRun)
+            {
+                Task.Run(async () => await this.SaveSettingsToConfig());
+            }
         }
 
         [ObservableProperty]
         public partial bool DisplayRetirement { get; set; }
         partial void OnDisplayRetirementChanged(bool value)
         {
-            Task.Run(async () => await this.SaveSettingsToConfig());
+            if (!Design.IsDesignMode && !_isFirstRun)
+            {
+                Task.Run(async () => await this.SaveSettingsToConfig());
+            }
         }
 
         [ObservableProperty]
         public partial bool CompactView { get; set; }
         partial void OnCompactViewChanged(bool value)
         {
-            Task.Run(async () => await this.SaveSettingsToConfig());
-            this.ReInitialize();
+            if (!Design.IsDesignMode && !_isFirstRun)
+            {
+                Task.Run(async () => await this.SaveSettingsToConfig());
+                this.ReInitialize();
+            }
         }
 
         [ObservableProperty]
@@ -75,13 +90,21 @@ namespace YearInProgress.ViewModels
         public partial bool TopMost { get; set; }
         partial void OnTopMostChanged(bool value)
         {
-            Task.Run(async () => await this.SaveSettingsToConfig());
+            if (!Design.IsDesignMode && !_isFirstRun)
+            {
+                Task.Run(async () => await this.SaveSettingsToConfig());
+            }
         }
 
         [ObservableProperty]
         public partial bool IsAutostart { get; set; }
         partial void OnIsAutostartChanged(bool value)
         {
+            if (Design.IsDesignMode)
+            {
+                return;
+            }
+
             if (this._isFirstRun)
             {
                 return;
@@ -104,6 +127,11 @@ namespace YearInProgress.ViewModels
         public partial Version LatestOnlineVersion { get; set; }
         #endregion
 
+        private static TimeSpan GetTimeUntilNextSecond()
+        {
+            return TimeSpan.FromMilliseconds(1000 - DateTime.Now.Millisecond);
+        }
+
         private void ApplyValuesFromUserConfig()
         {
             _refreshRetirementStringInSecondsLeft = Globals.Configuration.RuntimeConfiguration.RefreshrateOfRandomRetirementString;
@@ -115,48 +143,137 @@ namespace YearInProgress.ViewModels
             this.DisplayClock = Globals.Configuration.RuntimeConfiguration.DisplayClock;
         }
 
-        #region Ctor
-        public MainWindowViewModel(Grid workingGrid) : base("MainView")
+        /// <summary>
+        /// Initializes and calculate
+        /// </summary>
+        private void Initialize()
         {
-            this.VersionInfo = $"Version: {typeof(MainWindowViewModel).Assembly.GetName().Version}";
+            this.DisplayClock = Globals.Configuration.RuntimeConfiguration.DisplayClock;
+            this.DisplayDate = Globals.Configuration.RuntimeConfiguration.DisplayDate;
+            this.DisplayRetirement = Globals.Configuration.RuntimeConfiguration.DisplayRetirement;
 
-            _workingGrid = workingGrid;
-            _currentRetirementString = HelperFunctions.LoadRandomMotivationalRetirementText();
-            _lastRunDay = DateTime.Now.Day;
+            this.CreateGridAdvanced();
 
-            if (!Design.IsDesignMode)
+            int daycountOftheYear = DateTime.IsLeapYear(DateTime.Now.Year) ? 366 : 365;
+#pragma warning disable S6561
+            int daysPassed = (DateTime.Now - new DateTime(DateTime.Now.Year, 1, 1, 0, 0, 0, DateTimeKind.Local)).Days;
+#pragma warning restore S6561
+            float percentagePassed = (daysPassed * 100f) / daycountOftheYear;
+
+            this.Text = $"{DateTime.Now.Year} is {Math.Round(percentagePassed, 2)}% complete";
+            this.CurrentDate = DateTime.Now.ToString("MMMM dd, yyyy", CultureInfo.InvariantCulture);
+
+            float markedDays = percentagePassed;
+
+            int currentIteration = 0;
+            int currentRow = 0;
+
+            foreach (ProgressBoxAdvanced pb in _progressBoxesAdvanced)
             {
-                this.ApplyValuesFromUserConfig();
-
-                if (OperatingSystem.IsWindows())
+                if (markedDays >= 1f)
                 {
-                    this.IsAutostart = AutoStartManager.IsAutostartEnabled();
+                    pb.Value = 100d;
+                }
+                if (markedDays < 1 && markedDays > 0f)
+                {
+                    pb.Value = markedDays * 100d;
+                }
+                if (markedDays > 0f)
+                {
+                    markedDays--;
                 }
 
-                Task.Run(async () =>
+                if (Globals.Configuration.RuntimeConfiguration.CompactView && pb.Value <= 0 && _progressBoxesAdvanced[currentRow, 0].Value <= 0)
                 {
-                    Version v = await UpdateManager.GetLatestVersionAsync();
+                    continue;
+                }
 
-                    if (HelperFunctions._assembly.GetName().Version < v)
-                    {
-                        Dispatcher.UIThread.Invoke(() =>
-                        {
-                            this.IsNewVersionMenuItemVisible = true;
-                            this.LatestOnlineVersion = v;
-                        });
-                    }
+                _workingGrid.Children.Add(pb);
 
-                    Dispatcher.UIThread.Invoke(() => this.IsNewVersionMenuItemVisible = false);
-                });
+                currentIteration++;
 
-                this.Initialize();
-
-                TimeSpan timeUntilNextSecond = TimeSpan.FromSeconds(1) - TimeSpan.FromMilliseconds(DateTime.Now.Millisecond);
-                _reinitTimer.Interval = timeUntilNextSecond;
-                _reinitTimer.Start();
-
-                _reinitTimer.Tick += this.TimerElapsed;
+                if (currentIteration % 10 == 0)
+                {
+                    currentRow++;
+                }
             }
+        }
+
+        private void InitializeDesign()
+        {
+            this.CreateGridAdvanced();
+
+            Random rnd = new(BitConverter.ToInt32(Guid.NewGuid().ToByteArray()));
+            int filledBoxes = rnd.Next(0, 100);
+
+            this.Text = $"{rnd.Next(2000, 2035)} is {filledBoxes}% complete";
+            this.CurrentDate = DateTime.Now.ToString("MMMM dd, yyyy", CultureInfo.InvariantCulture);
+
+            this.DisplayClock = true;
+            this.DisplayDate = true;
+            this.DisplayRetirement = true;
+
+            bool smallFill = false;
+
+            foreach (ProgressBoxAdvanced pb in _progressBoxesAdvanced)
+            {
+                pb.Value = filledBoxes > 0 ? 100d : (smallFill ? rnd.NextDouble() * 100d : 0d);
+                filledBoxes--;
+                smallFill = filledBoxes == 0;
+
+                _workingGrid.Children.Add(pb);
+            }
+
+            this.RetirementString = _currentRetirementString.Replace("{Placeholder}", $"99 days,\n23 hrs, 59 mins, 59 sec").Trim('\n');
+        }
+
+        #region Ctor
+        public MainWindowViewModel() : base(nameof(MainWindowViewModel))
+        {
+            this.VersionInfo = $"Version: {typeof(MainWindowViewModel).Assembly.GetName().Version}";
+            _lastRunDay = DateTime.Now.Day;
+            _currentRetirementString = HelperFunctions.LoadRandomMotivationalRetirementText();
+        }
+
+        public MainWindowViewModel(Grid workingGrid) : this()
+        {
+            _workingGrid = workingGrid;
+
+            if (Design.IsDesignMode)
+            {
+                this.InitializeDesign();
+                return;
+            }
+
+            this.ApplyValuesFromUserConfig();
+
+            if (OperatingSystem.IsWindows())
+            {
+                this.IsAutostart = AutoStartManager.IsAutostartEnabled();
+            }
+
+            Task.Run(async () =>
+            {
+                Version v = await UpdateManager.GetLatestVersionAsync();
+
+                if (HelperFunctions._assembly.GetName().Version < v)
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                    {
+                        this.IsNewVersionMenuItemVisible = true;
+                        this.LatestOnlineVersion = v;
+                    });
+                }
+
+                await Dispatcher.UIThread.InvokeAsync(() => this.IsNewVersionMenuItemVisible = false);
+            });
+
+            this.Initialize();
+
+            _reinitTimer.Tick += this.TimerElapsed;
+            _reinitTimer.Interval = GetTimeUntilNextSecond();
+            _reinitTimer.Start();
+
         }
         #endregion
 
@@ -177,7 +294,11 @@ namespace YearInProgress.ViewModels
         private static async Task CloseApplication()
         {
             await Globals.Configuration.SaveAsync();
-            Environment.Exit(0);
+
+            if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                desktop.Shutdown();
+            }
         }
 
         [RelayCommand]
@@ -209,11 +330,6 @@ namespace YearInProgress.ViewModels
 
         private void TimerElapsed(object sender, EventArgs e)
         {
-            if (_isFirstRun)
-            {
-                _reinitTimer.Interval = TimeSpan.FromSeconds(1);
-            }
-
             if (this.DisplayClock)
             {
                 this.CurrentTimeString = DateTime.Now.ToString("HH:mm:ss");
@@ -227,10 +343,9 @@ namespace YearInProgress.ViewModels
 
             this.ShowRandomRetirementsString();
 
-            if (_isFirstRun)
-            {
-                _isFirstRun = false;
-            }
+            _isFirstRun = false;
+
+            _reinitTimer.Interval = GetTimeUntilNextSecond();
         }
 
         private void ShowRandomRetirementsString(bool force = false)
@@ -289,62 +404,6 @@ namespace YearInProgress.ViewModels
                     };
 
                     _progressBoxesAdvanced[i, ii] = progressBox;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Initializes and calculate
-        /// </summary>
-        public void Initialize()
-        {
-            this.DisplayClock = Globals.Configuration.RuntimeConfiguration.DisplayClock;
-            this.DisplayDate = Globals.Configuration.RuntimeConfiguration.DisplayDate;
-            this.DisplayRetirement = Globals.Configuration.RuntimeConfiguration.DisplayRetirement;
-
-            this.CreateGridAdvanced();
-
-            int daycountOftheYear = DateTime.IsLeapYear(DateTime.Now.Year) ? 366 : 365;
-#pragma warning disable S6561
-            int daysPassed = (DateTime.Now - new DateTime(DateTime.Now.Year, 1, 1, 0, 0, 0, DateTimeKind.Local)).Days;
-#pragma warning restore S6561
-            float percentagePassed = (daysPassed * 100f) / daycountOftheYear;
-
-            this.Text = $"{DateTime.Now.Year} is {Math.Round(percentagePassed, 2)}% complete";
-            this.CurrentDate = DateTime.Now.ToString("MMMM dd, yyyy", CultureInfo.InvariantCulture);
-
-            float markedDays = percentagePassed;
-
-            int currentIteration = 0;
-            int currentRow = 0;
-
-            foreach (ProgressBoxAdvanced pb in _progressBoxesAdvanced)
-            {
-                if (markedDays >= 1f)
-                {
-                    pb.Value = 100d;
-                }
-                if (markedDays < 1 && markedDays > 0f)
-                {
-                    pb.Value = markedDays * 100d;
-                }
-                if (markedDays > 0f)
-                {
-                    markedDays--;
-                }
-
-                if (Globals.Configuration.RuntimeConfiguration.CompactView && pb.Value <= 0 && _progressBoxesAdvanced[currentRow, 0].Value <= 0)
-                {
-                    continue;
-                }
-
-                _workingGrid.Children.Add(pb);
-
-                currentIteration++;
-
-                if (currentIteration % 10 == 0)
-                {
-                    currentRow++;
                 }
             }
         }

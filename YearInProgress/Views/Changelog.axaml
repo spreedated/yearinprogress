@@ -1,10 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:YearInProgress.ViewModels"
-        xmlns:vl="using:YearInProgress.ViewLogic"
-        mc:Ignorable="d"
         x:Class="YearInProgress.Views.Changelog"
         Title="Changelog"
         x:DataType="vm:ChangelogViewModel"
@@ -17,7 +13,7 @@
     <vm:ChangelogViewModel/>
   </Design.DataContext>
 
-  <Border x:Name="BorderWindow">
+  <Border Classes="card">
     <StackPanel>
 
       <Grid>
