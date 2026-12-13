@@ -42,7 +42,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="neXn.Lib.ConfigurationHandler" Version="10.1.2" />
-    <PackageReference Include="neXn.Ui.Avalonia" Version="10.2.6" />
+    <PackageReference Include="neXn.Ui.Avalonia" Version="11.1.1" />
     <PackageReference Include="Serilog" Version="4.4.2" />
     <PackageReference Include="Serilog.Extensions.Logging" Version="11.0.1" />
     <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.1" />

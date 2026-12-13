@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 using YearInProgress.Logic;
 using YearInProgress.ViewElements;
 using YearInProgress.Views;
+using neXn.Ui.Avalonia.ViewModels;
 
 namespace YearInProgress.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {
-        private string InstanceId { get; } = Guid.NewGuid().ToString();
         private readonly Grid _workingGrid = null;
         private readonly ProgressBoxAdvanced[,] _progressBoxesAdvanced = new ProgressBoxAdvanced[10, 10];
         private readonly DispatcherTimer _reinitTimer = new();
@@ -232,8 +232,6 @@ namespace YearInProgress.ViewModels
             this.VersionInfo = $"Version: {typeof(MainWindowViewModel).Assembly.GetName().Version}";
             _lastRunDay = DateTime.Now.Day;
             _currentRetirementString = HelperFunctions.LoadRandomMotivationalRetirementText();
-
-            _logger.LogDebug($"{nameof(MainWindowViewModel)} ctor: {this.InstanceId}");
         }
 
         public MainWindowViewModel(Grid workingGrid) : this()

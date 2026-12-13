@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Threading.Tasks;
 using YearInProgress.Logic;
+using neXn.Ui.Avalonia.ViewModels;
 
 namespace YearInProgress.ViewModels
 {
@@ -11,7 +12,7 @@ namespace YearInProgress.ViewModels
     {
         #region BindableProperties
         [ObservableProperty]
-        private DateTimeOffset? _birthdayDate;
+        public partial DateTimeOffset? BirthdayDate { get; set; }
         partial void OnBirthdayDateChanged(DateTimeOffset? value)
         {
             this.CalculateMinimumRetirementYear();
